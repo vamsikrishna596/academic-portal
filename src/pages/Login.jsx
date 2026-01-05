@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { useNavigate } from 'react-router-dom';
-import { User, Lock, Mail, ArrowRight } from 'lucide-react';
+import { User, Lock, Mail, ArrowRight, BookOpen, GraduationCap, PenTool } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Login = () => {
@@ -40,147 +40,208 @@ const Login = () => {
         visible: (i) => ({
             opacity: 1,
             x: 0,
-            transition: { delay: i * 0.1, duration: 0.3 }
+            transition: { delay: i * 0.1, duration: 0.4, ease: "easeOut" }
         })
     };
 
+    const floatAnimation = {
+        animate: {
+            y: [0, -20, 0],
+            rotate: [0, 5, -5, 0],
+            transition: {
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut"
+            }
+        }
+    };
+
     return (
-        <div className="min-h-screen flex items-center justify-center pt-24 pb-12 px-6 perspective-1000">
-            {/* Background Decoration */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500 rounded-full blur-[128px] opacity-20 animate-pulse"></div>
-                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500 rounded-full blur-[128px] opacity-20 animate-pulse" style={{ animationDelay: '2s' }}></div>
+        <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-slate-50 selection:bg-primary selection:text-white">
+            {/* Dynamic Background */}
+            <div className="absolute inset-0 w-full h-full">
+                <div className="absolute top-0 left-0 w-96 h-96 bg-secondary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+                <div className="absolute top-0 right-0 w-96 h-96 bg-primary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+                <div className="absolute -bottom-32 left-20 w-96 h-96 bg-accent-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
             </div>
 
-            <div className="relative w-full max-w-md h-[600px]" style={{ perspective: '1000px' }}>
+            {/* Floating Academic Icons */}
+            <motion.div variants={floatAnimation} animate="animate" className="absolute top-20 left-[20%] text-primary-200 hidden md:block">
+                <BookOpen size={64} />
+            </motion.div>
+            <motion.div variants={floatAnimation} animate="animate" style={{ transitionDelay: '1s' }} className="absolute bottom-20 right-[20%] text-secondary-200 hidden md:block">
+                <GraduationCap size={80} />
+            </motion.div>
+            <motion.div variants={floatAnimation} animate="animate" style={{ transitionDelay: '2s' }} className="absolute top-1/3 right-[10%] text-accent-200 hidden md:block">
+                <PenTool size={48} />
+            </motion.div>
+
+            <div className="relative w-full max-w-md h-[650px] px-4" style={{ perspective: '1200px' }}>
                 <motion.div
                     className="w-full h-full relative preserve-3d"
                     animate={{ rotateY: isLogin ? 0 : 180 }}
-                    transition={{ duration: 0.6, type: "spring", stiffness: 260, damping: 20 }}
+                    transition={{ duration: 0.8, type: "spring", stiffness: 200, damping: 25 }}
                     style={{ transformStyle: 'preserve-3d' }}
                 >
                     {/* FRONT FACE - LOGIN */}
-                    <div className="absolute w-full h-full backface-hidden glass-card p-8 flex flex-col justify-center" style={{ backfaceVisibility: 'hidden' }}>
-                        <motion.h2
-                            initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-                            className="text-3xl font-bold text-center mb-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent"
-                        >
-                            Welcome Back
-                        </motion.h2>
-                        <p className="text-center text-gray-500 mb-8">Login to access your resources</p>
+                    <div className="absolute w-full h-full backface-hidden" style={{ backfaceVisibility: 'hidden' }}>
+                        <div className="h-full glass-card p-8 flex flex-col justify-center relative overflow-hidden border border-white/40 shadow-2xl">
+                            {/* Decor */}
+                            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary to-secondary"></div>
 
-                        <form onSubmit={handleLogin} className="space-y-5">
-                            <motion.div custom={0} variants={inputVariants} initial="hidden" animate="visible" className="flex bg-gray-100/50 p-1 rounded-xl mb-4 border border-white/20">
-                                {['student', 'admin'].map(r => (
-                                    <button
-                                        key={r}
-                                        type="button"
-                                        onClick={() => setRole(r)}
-                                        className={`flex-1 py-2 text-sm font-semibold rounded-lg capitalize transition-all ${role === r ? 'bg-white shadow text-indigo-600' : 'text-gray-500 hover:text-gray-700'}`}
-                                    >
-                                        {r}
+                            <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-center mb-8">
+                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-100 to-indigo-50 mb-4 shadow-inner text-primary">
+                                    <GraduationCap size={32} />
+                                </div>
+                                <h2 className="text-4xl font-bold font-display text-slate-800 mb-2 tracking-tight">
+                                    Welcome Back
+                                </h2>
+                                <p className="text-slate-500 font-medium">Access your world of knowledge</p>
+                            </motion.div>
+
+                            <form onSubmit={handleLogin} className="space-y-6">
+                                <motion.div custom={0} variants={inputVariants} initial="hidden" animate="visible" className="flex bg-slate-100/80 p-1.5 rounded-xl border border-slate-200/60 shadow-inner">
+                                    {['student', 'admin'].map(r => (
+                                        <button
+                                            key={r}
+                                            type="button"
+                                            onClick={() => setRole(r)}
+                                            className={`flex-1 py-2.5 text-sm font-bold rounded-lg capitalize transition-all duration-300 ${role === r ? 'bg-white shadow-sm text-primary' : 'text-slate-400 hover:text-slate-600'}`}
+                                        >
+                                            {r}
+                                        </button>
+                                    ))}
+                                </motion.div>
+
+                                <motion.div custom={1} variants={inputVariants} initial="hidden" animate="visible" className="relative group">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-primary transition-colors" />
+                                    </div>
+                                    <input
+                                        type="email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl leading-5 bg-white/50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-300"
+                                        placeholder="Email Address"
+                                        required
+                                    />
+                                </motion.div>
+
+                                <motion.div custom={2} variants={inputVariants} initial="hidden" animate="visible" className="relative group">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-primary transition-colors" />
+                                    </div>
+                                    <input
+                                        type="password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl leading-5 bg-white/50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-300"
+                                        placeholder="Password"
+                                        required
+                                    />
+                                </motion.div>
+
+                                <motion.button
+                                    custom={3} variants={inputVariants} initial="hidden" animate="visible"
+                                    whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+                                    type="submit"
+                                    className="w-full flex justify-center py-3.5 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-indigo-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-lg shadow-primary/30 transition-all duration-300"
+                                >
+                                    Log In
+                                    <ArrowRight className="ml-2 h-5 w-5" />
+                                </motion.button>
+                            </form>
+
+                            <div className="mt-8 text-center space-y-4">
+                                <p className="text-slate-600">
+                                    Don't have an account?{' '}
+                                    <button onClick={() => setIsLogin(false)} className="text-primary font-bold hover:text-primary-dark hover:underline transition-all">
+                                        Sign up
                                     </button>
-                                ))}
-                            </motion.div>
-
-                            <motion.div custom={1} variants={inputVariants} initial="hidden" animate="visible" className="relative">
-                                <Mail size={18} className="absolute top-3.5 left-3 text-gray-400" />
-                                <input
-                                    type="email"
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    className="input pl-10"
-                                    placeholder="Email Address"
-                                    required
-                                />
-                            </motion.div>
-
-                            <motion.div custom={2} variants={inputVariants} initial="hidden" animate="visible" className="relative">
-                                <Lock size={18} className="absolute top-3.5 left-3 text-gray-400" />
-                                <input
-                                    type="password"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    className="input pl-10"
-                                    placeholder="Password"
-                                    required
-                                />
-                            </motion.div>
-
-                            <motion.button
-                                custom={3} variants={inputVariants} initial="hidden" animate="visible"
-                                type="submit"
-                                className="btn btn-primary w-full py-3 rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1"
-                            >
-                                <span>Login</span>
-                                <ArrowRight size={18} className="inline ml-2" />
-                            </motion.button>
-                        </form>
-
-                        <div className="mt-8 text-center">
-                            <p className="text-gray-600">New here? <button onClick={() => setIsLogin(false)} className="text-indigo-600 font-bold hover:underline">Create Account</button></p>
-                            <p className="mt-4 text-xs bg-indigo-50/50 p-2 rounded text-indigo-800 border border-indigo-100">
-                                <strong>Hint:</strong> Use <b>admin@college.edu</b> for Admin view.
-                            </p>
+                                </p>
+                                <p className="text-xs text-slate-400">
+                                    Admin Demo: <b>admin@college.edu</b>
+                                </p>
+                            </div>
                         </div>
                     </div>
 
                     {/* BACK FACE - SIGNUP */}
                     <div
-                        className="absolute w-full h-full backface-hidden glass-card p-8 flex flex-col justify-center"
+                        className="absolute w-full h-full backface-hidden"
                         style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                     >
-                        <h2 className="text-3xl font-bold text-center mb-2 bg-gradient-to-r from-pink-600 to-orange-600 bg-clip-text text-transparent">Join EduShare</h2>
-                        <p className="text-center text-gray-500 mb-8">Start your journey today</p>
+                        <div className="h-full glass-card p-8 flex flex-col justify-center relative overflow-hidden border border-white/40 shadow-2xl">
+                            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-accent to-orange-500"></div>
 
-                        <form onSubmit={handleSignup} className="space-y-5">
-                            <motion.div custom={0} variants={inputVariants} initial="hidden" animate={!isLogin ? "visible" : "hidden"} className="relative">
-                                <User size={18} className="absolute top-3.5 left-3 text-gray-400" />
-                                <input
-                                    type="text"
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                    className="input pl-10"
-                                    placeholder="Full Name"
-                                    required
-                                />
-                            </motion.div>
+                            <div className="text-center mb-6">
+                                <h2 className="text-3xl font-bold font-display bg-gradient-to-r from-accent to-orange-500 bg-clip-text text-transparent mb-2">
+                                    Join EduShare
+                                </h2>
+                                <p className="text-slate-500">Create your academic profile</p>
+                            </div>
 
-                            <motion.div custom={1} variants={inputVariants} initial="hidden" animate={!isLogin ? "visible" : "hidden"} className="relative">
-                                <Mail size={18} className="absolute top-3.5 left-3 text-gray-400" />
-                                <input
-                                    type="email"
-                                    value={signupEmail}
-                                    onChange={(e) => setSignupEmail(e.target.value)}
-                                    className="input pl-10"
-                                    placeholder="Student Email"
-                                    required
-                                />
-                            </motion.div>
+                            <form onSubmit={handleSignup} className="space-y-4">
+                                <motion.div custom={0} variants={inputVariants} initial="hidden" animate={!isLogin ? "visible" : "hidden"} className="relative group">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <User className="h-5 w-5 text-slate-400 group-focus-within:text-accent transition-colors" />
+                                    </div>
+                                    <input
+                                        type="text"
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
+                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl leading-5 bg-white/50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all duration-300"
+                                        placeholder="Full Name"
+                                        required
+                                    />
+                                </motion.div>
 
-                            <motion.div custom={2} variants={inputVariants} initial="hidden" animate={!isLogin ? "visible" : "hidden"} className="relative">
-                                <Lock size={18} className="absolute top-3.5 left-3 text-gray-400" />
-                                <input
-                                    type="password"
-                                    value={signupPassword}
-                                    onChange={(e) => setSignupPassword(e.target.value)}
-                                    className="input pl-10"
-                                    placeholder="Create Password"
-                                    required
-                                />
-                            </motion.div>
+                                <motion.div custom={1} variants={inputVariants} initial="hidden" animate={!isLogin ? "visible" : "hidden"} className="relative group">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-accent transition-colors" />
+                                    </div>
+                                    <input
+                                        type="email"
+                                        value={signupEmail}
+                                        onChange={(e) => setSignupEmail(e.target.value)}
+                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl leading-5 bg-white/50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all duration-300"
+                                        placeholder="Student Email"
+                                        required
+                                    />
+                                </motion.div>
 
-                            <motion.button
-                                custom={3} variants={inputVariants} initial="hidden" animate={!isLogin ? "visible" : "hidden"}
-                                type="submit"
-                                className="btn w-full py-3 rounded-xl shadow-xl text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:from-pink-600 hover:to-orange-600 transition-all transform hover:-translate-y-1"
-                            >
-                                <span>Sign Up</span>
-                            </motion.button>
-                        </form>
+                                <motion.div custom={2} variants={inputVariants} initial="hidden" animate={!isLogin ? "visible" : "hidden"} className="relative group">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-accent transition-colors" />
+                                    </div>
+                                    <input
+                                        type="password"
+                                        value={signupPassword}
+                                        onChange={(e) => setSignupPassword(e.target.value)}
+                                        className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl leading-5 bg-white/50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all duration-300"
+                                        placeholder="Create Password"
+                                        required
+                                    />
+                                </motion.div>
 
-                        <div className="mt-8 text-center">
-                            <p className="text-gray-600">Already have an account? <button onClick={() => setIsLogin(true)} className="text-pink-600 font-bold hover:underline">Login</button></p>
+                                <motion.button
+                                    custom={3} variants={inputVariants} initial="hidden" animate={!isLogin ? "visible" : "hidden"}
+                                    whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+                                    type="submit"
+                                    className="w-full flex justify-center py-3.5 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-gradient-to-r from-accent to-orange-500 hover:from-orange-600 hover:to-accent focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent shadow-lg shadow-accent/30 transition-all duration-300"
+                                >
+                                    Start Journey
+                                </motion.button>
+                            </form>
+
+                            <div className="mt-8 text-center">
+                                <p className="text-slate-600">
+                                    Already have an account?{' '}
+                                    <button onClick={() => setIsLogin(true)} className="text-accent font-bold hover:underline">
+                                        Log in
+                                    </button>
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </motion.div>

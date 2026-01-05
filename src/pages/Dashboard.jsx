@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { useNavigate } from 'react-router-dom';
 import { Check, X, DollarSign, FileText, Users, Clock, Upload as UploadIcon, Book as BookIcon } from 'lucide-react';
@@ -41,10 +41,13 @@ const Dashboard = () => {
     const { user, resources, transactions, approveResource, rejectResource } = useApp();
     const navigate = useNavigate();
 
-    if (!user) {
-        navigate('/login');
-        return null;
-    }
+    useEffect(() => {
+        if (!user) {
+            navigate('/login');
+        }
+    }, [user, navigate]);
+
+    if (!user) return null;
 
     // Admin View
     if (user.role === 'admin') {

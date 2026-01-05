@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { useNavigate } from 'react-router-dom';
 import { Search, Filter, Download, ShoppingCart } from 'lucide-react';
 import TiltCard from '../components/TiltCard';
 
 const Browse = () => {
     const { resources, buyResource, user } = useApp();
+    const navigate = useNavigate();
     const [filterSubject, setFilterSubject] = useState('All');
     const [filterSem, setFilterSem] = useState('All');
     const [searchTerm, setSearchTerm] = useState('');
@@ -25,7 +27,7 @@ const Browse = () => {
     const handleBuy = async (resource) => {
         if (!user) {
             alert("Please login to purchase notes.");
-            window.location.href = '/login';
+            navigate('/login');
             return;
         }
         const confirm = window.confirm(`Simulate payment of $${resource.price} for "${resource.title}"?`);
